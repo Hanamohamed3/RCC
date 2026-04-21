@@ -1,0 +1,317 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CLIENT
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  fullName  String
+  role      UserRole @default(CLIENT)
+  latitude  Float? 
+  longitude Float?  
+  resetOtp         String?
+  resetOtpExpiry   DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile   Profile?
+  posts     Post[]
+  stories   Story[]
+  groups    GroupMember[]
+  likes     Like[]
+  reviews   Review[]
+  notifications Notification[]
+  orders    Order[]
+  wishlists Wishlist[]
+   resetToken       String?   
+  resetTokenExpiry DateTime?
+
+// Friendships (self-relation)
+  sentRequests     Friend[] @relation("FriendRequester")
+  receivedRequests Friend[] @relation("FriendAddressee")
+
+  // Chats
+  conversations ConversationMember[]
+  messages      Message[]
+  chat         GroupMessage[]
+}
+
+model Profile {
+  id        String @id @default(cuid())
+  userId    String @unique
+  username  String @unique
+  latitude  Float?   
+  longitude Float?
+  bio       String?
+
+  user      User @relation(fields: [userId], references: [id])
+}
+
+enum RestaurantType {
+  LUXURY
+  FAST_FOOD
+  COFFEE_SHOP
+}
+
+model Restaurant {
+  id        String @id @default(cuid())
+  name      String
+  latitude  Float?   
+  longitude Float?
+  type        RestaurantType?
+  distance  Float?
+  rating    Float?
+   imageUrl  String?        
+  coverImageUrl String?
+  meals     Meal[]
+  trendyMeals TrendyMeal[]
+  reviews   Review[]
+  ads       Ad[]
+  order Order[]
+}
+model Ad {
+  id           String     @id @default(cuid())
+  title        String
+  description  String
+  imageUrl     String?
+  startDate    DateTime
+  endDate      DateTime
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model TrendyMeal {
+  id           String     @id @default(cuid())
+  name         String
+  description  String
+  price        Float
+  imageUrl     String?
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId String
+  createdAt    DateTime   @default(now())
+}
+
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACKS
+}
+
+enum MealSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum MealOption {
+  SINGLE
+  DOUBLE
+}
+
+
+model Meal {
+  id          String   @id @default(cuid())
+  name        String
+  calories    Int
+  price       Float
+  ingredients String?
+  fat         Float?
+  protein     Float?
+  carbs       Float?
+  veggiesPct  Float?     
+  duration    Int?       
+  persons     Int?       
+  size        MealSize?
+  option      MealOption?
+  type        MealType?
+  imageUrl    String?
+
+  tags        MealTag[]
+
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  orders       Order[]
+  wishlists    Wishlist[]
+}
+
+model MealTag {
+  id      String @id @default(cuid())
+  name    String
+  mealId  String
+  meal    Meal   @relation(fields: [mealId], references: [id])
+}
+
+model Order {
+  id       String   @id @default(cuid())
+  userId   String
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId String
+  mealId   String
+  quantity Int
+  totalCal Int
+  totalPrice Float
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  meal Meal @relation(fields: [mealId], references: [id])
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  userId       String
+  restaurantId String
+  rating       Int
+  comment      String?
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id])
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  userId    String
+
+  user  User @relation(fields: [userId], references: [id])
+  likes Like[]
+}
+
+model Story {
+  id        String   @id @default(cuid())
+  content   String
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  expiresAt DateTime?   
+  userId    String
+
+  user  User @relation(fields: [userId], references: [id])
+  likes Like[] 
+}
+
+
+model Like {
+  id     String @id @default(cuid())
+  userId String
+  postId String
+  storyId String
+
+
+  user User @relation(fields: [userId], references: [id])
+  post Post @relation(fields: [postId], references: [id])
+  story Story @relation(fields: [storyId], references: [id])
+
+}
+
+model Group {
+  id        String @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  members   GroupMember[]
+  chat       GroupMessage[]
+}
+
+model GroupMember {
+  id      String @id @default(cuid())
+  groupId String
+  userId  String
+
+  group Group @relation(fields: [groupId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String @id @default(cuid())
+  message   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Friend {
+  id        String   @id @default(cuid())
+  requesterId String
+  addresseeId String
+  status    FriendStatus @default(PENDING)
+  createdAt DateTime @default(now())
+
+  requester User @relation("FriendRequester", fields: [requesterId], references: [id])
+  addressee User @relation("FriendAddressee", fields: [addresseeId], references: [id])
+   @@unique([requesterId, addresseeId]) // prevent duplicate friend requests
+}
+
+enum FriendStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model Conversation {
+  id        String       @id @default(cuid())
+  createdAt DateTime     @default(now())
+  members   ConversationMember[]
+  messages  Message[]
+}
+
+model ConversationMember {
+  id             String   @id @default(cuid())
+  conversationId String
+  userId         String
+
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+  user         User         @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  content        String
+  createdAt      DateTime @default(now())
+  conversationId String
+  senderId       String
+
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+  sender       User         @relation(fields: [senderId], references: [id])
+}
+ 
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  mealId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  meal Meal @relation(fields: [mealId], references: [id])
+  
+  @@unique([userId, mealId]) // Prevent duplicate wishlist items
+} 
+
+
+model GroupMessage {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  groupId   String
+  senderId  String
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  sender    User  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+}
+

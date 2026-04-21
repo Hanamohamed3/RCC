@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fc6e2b90-27ef-4aab-b487-b8acb6f2cd8e" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="socket-adjustments" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;KhaledMahmoud13&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Hanamohamed3/RC.git&quot;,
+    &quot;accountId&quot;: &quot;5360ddd1-46a8-44dc-900a-a3bd233051cd&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="32brcrqv3z2ptG3p8q6J6mRHChF" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2025.2.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-b598e85cdad2-JavaScript-WS-252.25557.126" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fc6e2b90-27ef-4aab-b487-b8acb6f2cd8e" name="Changes" comment="" />
+      <created>1757700198551</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757700198551</updated>
+      <workItem from="1757700202921" duration="2294000" />
+      <workItem from="1757704755788" duration="1213000" />
+      <workItem from="1757711467788" duration="687000" />
+      <workItem from="1757768564914" duration="1291000" />
+      <workItem from="1757773655219" duration="819000" />
+      <workItem from="1757775986470" duration="506000" />
+      <workItem from="1757838694233" duration="6635000" />
+      <workItem from="1758150632663" duration="831000" />
+      <workItem from="1758188683564" duration="350000" />
+      <workItem from="1758306189801" duration="34000" />
+      <workItem from="1758457050762" duration="924000" />
+      <workItem from="1758461069783" duration="174000" />
+      <workItem from="1758629334809" duration="275000" />
+      <workItem from="1758632040023" duration="6109000" />
+      <workItem from="1758665259899" duration="3924000" />
+      <workItem from="1758703532049" duration="1542000" />
+      <workItem from="1758735900709" duration="1642000" />
+      <workItem from="1758752973744" duration="2336000" />
+      <workItem from="1758792029793" duration="1483000" />
+      <workItem from="1758838076940" duration="925000" />
+      <workItem from="1758885415865" duration="10206000" />
+      <workItem from="1758910568302" duration="5492000" />
+      <workItem from="1758928229885" duration="684000" />
+      <workItem from="1758962326484" duration="13827000" />
+      <workItem from="1759048936095" duration="14127000" />
+      <workItem from="1759090779008" duration="2334000" />
+      <workItem from="1759149146132" duration="28000" />
+      <workItem from="1759182541419" duration="836000" />
+      <workItem from="1759241821952" duration="7971000" />
+      <workItem from="1759328905209" duration="5508000" />
+      <workItem from="1759417360898" duration="666000" />
+      <workItem from="1759496506561" duration="945000" />
+      <workItem from="1759514966734" duration="2580000" />
+      <workItem from="1759578525294" duration="3799000" />
+      <workItem from="1759607722346" duration="937000" />
+      <workItem from="1759674681320" duration="1003000" />
+      <workItem from="1759696520835" duration="956000" />
+      <workItem from="1759702775397" duration="676000" />
+      <workItem from="1759749766224" duration="186000" />
+      <workItem from="1759750867464" duration="3308000" />
+      <workItem from="1759758406156" duration="1033000" />
+      <workItem from="1759782168167" duration="642000" />
+      <workItem from="1760012528767" duration="10000" />
+      <workItem from="1760204768625" duration="7462000" />
+      <workItem from="1760219347989" duration="10000" />
+      <workItem from="1760256905692" duration="7475000" />
+      <workItem from="1760290807757" duration="11000" />
+      <workItem from="1760352657151" duration="1088000" />
+      <workItem from="1760885525096" duration="1512000" />
+      <workItem from="1761144393558" duration="34000" />
+      <workItem from="1761241832490" duration="4552000" />
+      <workItem from="1761247482452" duration="1551000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
